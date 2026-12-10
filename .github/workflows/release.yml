@@ -216,7 +216,7 @@ jobs:
           path: dist-vsix
 
       - name: Release - Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: '.node-version'
 
@@ -261,7 +261,7 @@ jobs:
           path: codeql-development-mcp-server-${{ needs.resolve-version.outputs.version }}.tar.gz
 
       - name: Release - Create GitHub Release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: |
             codeql-development-mcp-server-${{ needs.resolve-version.outputs.version }}.tar.gz
