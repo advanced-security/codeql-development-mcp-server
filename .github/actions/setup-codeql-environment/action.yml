@@ -125,6 +125,15 @@ runs:
         restore-keys: |
           gh-codeql-${{ runner.os }}-${{ steps.codeql-version.outputs.codeql-version }}-
 
+    - name: Ensure unzip is available for gh-codeql (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+        if ! command -v unzip >/dev/null; then
+          choco install unzip -y
+        fi
+        unzip -v
+
     # Install GitHub CLI CodeQL extension and set `codeql` CLI version
     - name: Install GitHub CLI CodeQL extension and set version
       id: install-gh-codeql
