@@ -1,5 +1,5 @@
 name: advanced-security/ql-mcp-javascript-tools-test
-version: 2.27.6
+version: 2.27.7
 dependencies:
   advanced-security/ql-mcp-javascript-tools-src: ${workspace}
 extractor: javascript
