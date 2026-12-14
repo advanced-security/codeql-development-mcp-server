@@ -31,17 +31,10 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
     '.github/workflows/copilot-setup-steps.yml':
-        - 'actions/cache@v5.0.5'
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-dotnet@v5.3.0'
-        - 'actions/setup-go@v6.4.0'
-        - 'actions/setup-java@v5.3.0'
-        - 'actions/setup-node@v6.4.0'
         - 'actions/setup-node@v7.1.0'
-        - 'actions/setup-python@v6.2.0'
-        - 'dtolnay/rust-toolchain@master'
-        - 'ruby/setup-ruby@v1.313.0'
+        - 'advanced-security/codeql-development-mcp-server@v2.27.6'
     '.github/workflows/dependency-review.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/dependency-review-action@v5.0.1'
@@ -184,6 +177,20 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
+    'advanced-security/codeql-development-mcp-server@v2.27.6':
+        ref: 'v2.27.6'
+        commit: 'sha1-69239278a3339975804469c1f3c35ea5d55ef9f0'
+        owner_id: 71494179
+        repo_id: 1150136893
+        uses:
+            - 'actions/cache@v5.0.5'
+            - 'actions/setup-dotnet@v5.3.0'
+            - 'actions/setup-go@v6.4.0'
+            - 'actions/setup-java@v5.3.0'
+            - 'actions/setup-node@v6.4.0'
+            - 'actions/setup-python@v6.2.0'
+            - 'dtolnay/rust-toolchain@master'
+            - 'ruby/setup-ruby@v1.313.0'
     'dtolnay/rust-toolchain@master':
         ref: 'master'
         commit: 'sha1-683b588c487a69d01f6c6ddf40f036ff682cc2c8'
