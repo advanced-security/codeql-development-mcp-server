@@ -1,5 +1,5 @@
 name: advanced-security/ql-mcp-rust-tools-test
-version: 2.27.6
+version: 2.27.7
 dependencies:
   advanced-security/ql-mcp-rust-tools-src: ${workspace}
 extractor: rust
