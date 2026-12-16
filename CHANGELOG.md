@@ -14,6 +14,47 @@ release cadence.
 
 _Changes on `main` since the latest tagged release that have not yet been included in a stable release._
 
+## [v2.27.7] — 2026-12-16
+
+### Highlights
+
+- **Upgraded CodeQL CLI to v2.27.7** and bumped the versions of the bundled query packs without changing their library dependencies. ([#439](https://github.com/advanced-security/codeql-development-mcp-server/pull/439))
+- **Restored CodeQL setup on Windows runners and Copilot** by installing `unzip` when needed and using a locked release of the shared setup action. ([#440](https://github.com/advanced-security/codeql-development-mcp-server/pull/440))
+- **Fixed security vulnerabilities in transitive dependencies**, including Windows command injection in `cross-spawn` and CVE-2026-111181 in `body-parser`. ([#432](https://github.com/advanced-security/codeql-development-mcp-server/pull/432), [#403](https://github.com/advanced-security/codeql-development-mcp-server/pull/403))
+
+### Fixed
+
+- CodeQL setup now installs `unzip` on Windows runners when it is missing and uses a locked release of the shared setup action for Copilot until it supports the `$/` self-reference syntax. ([#440](https://github.com/advanced-security/codeql-development-mcp-server/pull/440))
+
+### Security
+
+- Updated `body-parser` from 2.3.0 to 2.4.0, fixing CVE-2026-111181 (GHSA-27r3-jxmh-p828). ([#403](https://github.com/advanced-security/codeql-development-mcp-server/pull/403))
+- Updated `cross-spawn` from 7.0.6 to 7.1.2, fixing Windows command injection (GHSA-w3gc-668g-rf8f and GHSA-ghv9-86vm-4v8m) and argument injection (GHSA-m6qr-m48x-3xhh). ([#432](https://github.com/advanced-security/codeql-development-mcp-server/pull/432))
+
+### Dependencies
+
+- Updated the CodeQL CLI to v2.27.7 and aligned version-bearing files. The bundled packs retain the v2.27.6 library dependencies. ([#439](https://github.com/advanced-security/codeql-development-mcp-server/pull/439))
+- Updated GitHub Actions: `actions/setup-go` 7.0.0 → 7.1.0, `actions/dependency-review-action` 5.0.0 → 5.0.1, `actions/setup-node` 7.1.0 → 7.2.0, and `softprops/action-gh-release` 3.0.4 → 3.0.5. ([#427](https://github.com/advanced-security/codeql-development-mcp-server/pull/427), [#434](https://github.com/advanced-security/codeql-development-mcp-server/pull/434))
+- Updated the `glob` devDependency from 14.0.6 to 14.0.8. ([#429](https://github.com/advanced-security/codeql-development-mcp-server/pull/429), [#437](https://github.com/advanced-security/codeql-development-mcp-server/pull/437))
+
+**Full Changelog**: [`v2.27.6...v2.27.7`](https://github.com/advanced-security/codeql-development-mcp-server/compare/v2.27.6...v2.27.7)
+
+---
+
+## [v2.27.6] — 2026-11-25
+
+### Highlights
+
+- **Upgraded CodeQL CLI to v2.27.6** and refreshed all bundled language query packs. ([#425](https://github.com/advanced-security/codeql-development-mcp-server/pull/425))
+
+### Dependencies
+
+- Updated the CodeQL CLI to v2.27.6 and aligned version-bearing files and CodeQL pack locks. The packs now use `actions-all` 0.7.3, `cpp-all` 12.4.2, `csharp-all` 7.4.4, `go-all` 9.0.1, `java-all` 9.3.6, `javascript-all` 3.0.2, `python-all` 7.2.11, `ruby-all` 7.1.3, `rust-all` 0.2.27, and `swift-all` 6.8.9. ([#425](https://github.com/advanced-security/codeql-development-mcp-server/pull/425))
+
+**Full Changelog**: [`v2.27.5...v2.27.6`](https://github.com/advanced-security/codeql-development-mcp-server/compare/v2.27.5...v2.27.6)
+
+---
+
 ## [v2.27.5] — 2026-11-23
 
 ### Highlights
@@ -882,7 +923,9 @@ _Initial public release of the CodeQL Development MCP Server._
 
 <!-- Link definitions -->
 
-[Unreleased]: https://github.com/advanced-security/codeql-development-mcp-server/compare/v2.27.5...HEAD
+[Unreleased]: https://github.com/advanced-security/codeql-development-mcp-server/compare/v2.27.7...HEAD
+[v2.27.7]: https://github.com/advanced-security/codeql-development-mcp-server/releases/tag/v2.27.7
+[v2.27.6]: https://github.com/advanced-security/codeql-development-mcp-server/releases/tag/v2.27.6
 [v2.27.5]: https://github.com/advanced-security/codeql-development-mcp-server/releases/tag/v2.27.5
 [v2.27.4]: https://github.com/advanced-security/codeql-development-mcp-server/releases/tag/v2.27.4
 [v2.27.3]: https://github.com/advanced-security/codeql-development-mcp-server/releases/tag/v2.27.3
