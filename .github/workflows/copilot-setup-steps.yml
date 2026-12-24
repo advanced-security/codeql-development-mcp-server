@@ -53,7 +53,7 @@ jobs:
       # Copilot cannot resolve $/ during job setup. Use the locked release
       # until it supports self-references; the checkout still sets the CLI version.
       - name: Copilot Setup - Setup CodeQL environment
-        uses: advanced-security/codeql-development-mcp-server/.github/actions/setup-codeql-environment@v2.27.6
+        uses: advanced-security/codeql-development-mcp-server/.github/actions/setup-codeql-environment@v2.27.7
         with:
           install-language-runtimes: true
 
